@@ -4,6 +4,12 @@ A tiny native X11 utility written in C that provides a subtle fullscreen screens
 
 Designed for X11 desktops and window managers, `oxwm-flash` creates a subtle fullscreen white flash to provide instant visual feedback after taking a screenshot.
 
+## Demo
+
+A subtle fullscreen flash providing instant visual feedback after taking a screenshot.
+
+![oxwm-flash Demo](assets/oxwm-flash-demo.gif)
+
 ## Features
 
 - **Ultra Lightweight:** Uses only Xlib & XRender.
@@ -46,22 +52,31 @@ Designed for X11 desktops and window managers, `oxwm-flash` creates a subtle ful
 sudo pacman -S libx11 libxrender base-devel
 ```
 
-## Build
+## Installation (Recommended)
+
+```bash
+git clone https://github.com/jenishboricha/oxwm-flash.git
+cd oxwm-flash
+./install.sh
+```
+
+## Manual Build
 
 ```bash
 make
-```
-
-## Install
-
-```bash
 sudo make install
 ```
 
 ## Uninstall
 
 ```bash
-sudo make uninstall
+./uninstall.sh
+```
+
+or manually:
+
+```bash
+sudo rm -f /usr/local/bin/oxwm-flash
 ```
 
 ## Usage
@@ -95,12 +110,6 @@ Default configuration:
 
 - Flash duration: **100 ms**
 - White opacity: **15%**
-
-## Demo
-
-A subtle fullscreen flash providing instant visual feedback after taking a screenshot.
-
-![oxwm-flash Demo](assets/oxwm-flash-demo.gif)
 
 ## License
 

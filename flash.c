@@ -9,7 +9,7 @@
 #define FLASH_DURATION_US 100000 /* 100 milliseconds (0.1s) */
 #define FLASH_OPACITY     0.15f  /* 15% white tint */
 
-int main(int argc, char *argv[]) {
+int main(void) {
     Display *dpy;
     int screen;
     Window root, win;
@@ -19,7 +19,6 @@ int main(int argc, char *argv[]) {
     Picture picture;
     XRenderColor render_color;
     Pixmap pixmap;
-    GC gc;
 
     dpy = XOpenDisplay(NULL);
     if (!dpy) {
@@ -44,13 +43,13 @@ int main(int argc, char *argv[]) {
     win = XCreateWindow(
         dpy,
         root,
-        0, 0,                                          /* X, Y */
-        DisplayWidth(dpy, screen),                    
-        DisplayHeight(dpy, screen),                   
-        0,                                             /* Border width */
-        vinfo.depth,                                   /* Color Depth */
-        InputOutput,                                  
-        vinfo.visual,                                 
+        0, 0,
+        DisplayWidth(dpy, screen),
+        DisplayHeight(dpy, screen),
+        0,
+        vinfo.depth,
+        InputOutput,
+        vinfo.visual,
         CWOverrideRedirect | CWColormap | CWBorderPixel | CWBackPixel,
         &attr
     );
